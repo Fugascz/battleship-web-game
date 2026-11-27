@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101b2c">
+    <title>Lodě — hra pro dva</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/game.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Lodě, úvodní stránka">
+          <span class="brand-icon" aria-hidden="true">⌁</span>
+          <span>lodě<span class="brand-dot">.</span></span>
+        </a>
+        <span class="top-label">ONLINE · PRO 2 HRÁČE</span>
+      </header>
+
+      <section id="lobby" class="lobby">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="status-pip"></span> SPOJENÍ PŘIPRAVENO</span>
+          <h1>Napni plachty.<br><span>Najdi soupeře.</span></h1>
+          <p>Rozmísti svou flotilu, zamiř a potop protivníkovy lodě dřív, než najde ty tvoje.</p>
+        </div>
+        <div class="lobby-card">
+          <div class="lobby-tabs" role="tablist" aria-label="Jak začít hru">
+            <button id="create-tab" class="tab active" type="button" role="tab" aria-selected="true">Nová hra</button>
+            <button id="join-tab" class="tab" type="button" role="tab" aria-selected="false">Připojit se</button>
+          </div>
+          <form id="create-form" class="lobby-form">
+            <label for="create-name">Tvoje přezdívka</label>
+            <input id="create-name" name="name" maxlength="24" placeholder="Např. Kapitán" autocomplete="nickname" required>
+            <button class="primary-button" type="submit">Vytvořit místnost <span aria-hidden="true">↗</span></button>
+          </form>
+          <form id="join-form" class="lobby-form hidden">
+            <label for="join-name">Tvoje přezdívka</label>
+            <input id="join-name" name="name" maxlength="24" placeholder="Např. Kapitán" autocomplete="nickname" required>
+            <label for="room-code">Kód místnosti</label>
+            <input id="room-code" name="code" maxlength="6" placeholder="ABC123" autocomplete="off" class="code-input" required>
+            <button class="primary-button" type="submit">Připojit se ke hře <span aria-hidden="true">↗</span></button>
+          </form>
+          <p id="lobby-error" class="error-message" role="alert"></p>
+          <div class="lobby-foot"><span aria-hidden="true">◈</span> Bez registrace. Jen ty a tvůj soupeř.</div>
+        </div>
+        <div class="hero-mark" aria-hidden="true">
+          <span class="mark-ring mark-ring-one"></span>
+          <span class="mark-ring mark-ring-two"></span>
+          <span class="mark-ship">⌁</span>
+          <span class="mark-coordinates">50° 05′ N &nbsp; 14° 25′ E</span>
+        </div>
+      </section>
+
+      <section id="game" class="game hidden">
+        <div class="game-heading">
+          <div>
+            <span class="eyebrow"><span class="status-pip"></span> HERNA</span>
+            <h1>Moře čeká<span class="brand-dot">.</span></h1>
+          </div>
+          <div class="room-share">
+            <div class="room-code-wrap"><span>KÓD MÍSTNOSTI</span><strong id="display-code">——</strong></div>
+            <button id="copy-link" class="copy-button" type="button">Pozvat hráče <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+        <div id="game-status" class="game-status" role="status" aria-live="polite"></div>
+        <div id="placement-tools" class="placement-tools hidden">
+          <div>
+            <span class="tools-label">TVOJE FLOTA</span>
+            <div id="fleet-list" class="fleet-list"></div>
+          </div>
+          <button id="rotate-button" class="secondary-button" type="button"><span aria-hidden="true">⟳</span> Otočit loď</button>
+        </div>
+        <div class="boards">
+          <section class="board-panel">
+            <div class="board-title">
+              <div><span class="board-index">01</span><h2 id="own-title">Tvoje vody</h2></div>
+              <span id="own-count" class="board-count">—</span>
+            </div>
+            <div id="own-board" class="board" aria-label="Tvoje herní pole"></div>
+            <div class="board-legend">
+              <span><i class="legend-dot legend-ship"></i> Loď</span>
+              <span><i class="legend-dot legend-hit"></i> Zásah</span>
+              <span><i class="legend-dot legend-miss"></i> Vedle</span>
+            </div>
+          </section>
+          <section class="board-panel enemy-panel">
+            <div class="board-title">
+              <div><span class="board-index">02</span><h2 id="enemy-title">Vody soupeře</h2></div>
+              <span id="enemy-count" class="board-count">—</span>
+            </div>
+            <div id="enemy-board" class="board" aria-label="Herní pole soupeře"></div>
+            <div class="board-legend">
+              <span><i class="legend-dot legend-target"></i> Neprozkoumáno</span>
+              <span><i class="legend-dot legend-hit"></i> Zásah</span>
+              <span><i class="legend-dot legend-miss"></i> Vedle</span>
+            </div>
+          </section>
+        </div>
+        <button id="leave-game" class="leave-button" type="button">Opustit místnost</button>
+      </section>
+      <footer class="footer"><span>VYROBENÉ PRO KLIDNÉ MOŘE A NAPÍNAVÉ BITVY</span><span>⚓ &nbsp; AHÓJ, KAPITÁNE</span></footer>
+    </main>
+    <div id="toast" class="toast" role="alert" aria-live="assertive"></div>
+  </body>
+</html>
